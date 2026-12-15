@@ -3,12 +3,12 @@
 import sys
 import subprocess
 
-try:
-    file_path = sys.argv[1]
-    wordlist = sys.argv[2]
-except:
+if len(sys.argv) != 3:
     print("usage: ./shadow-crack.py shadowfile.txt wordlist.txt")
-    exit()
+    sys.exit()
+
+file_path = sys.argv[1]
+wordlist = sys.argv[2]
 
 open("hashes.txt", "w").close()
 
