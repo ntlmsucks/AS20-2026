@@ -17,7 +17,7 @@ print(f"[*] EICAR SHA-256 : {sha256_hash}")
 print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 
 with open ("EICAR.txt", "w") as eicar:
-    eicar.write("X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*")
+    eicar.write("X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*")
     eicar.close()
 
 time.sleep(3)
