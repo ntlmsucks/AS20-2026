@@ -19,6 +19,7 @@ print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 with open ("EICAR.txt", "w") as eicar:
     eicar.write("X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*")
     eicar.close()
+    print("[+] EICAR.txt skapad i nuvarande mapp\n")
 
 time.sleep(3)
 
@@ -28,4 +29,4 @@ try:
         if fil_inehåll == eicar_str:
             print("[!!!] Filen kunde läsas, AV agerade långsamt eller inte alls")
 except:
-    print("[OK] Filen kunde inte läsas")
+    print("[OK] EICAR.txt kunde inte läsas, ditt AV hanterade den")
