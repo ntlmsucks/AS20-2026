@@ -6,7 +6,12 @@ import os
 
 if len(sys.argv) != 2:
     print("usage: ./hash-checker.py <hash>")
-    exit()
+    sys.exit(1)
+
+api_key = os.getenv("VT_API_KEY")
+if not api_key:
+    print("VT_API_KEY måste vara satt som en miljövariabel")
+    sys.exit(1)
 
 sha256hash = sys.argv[1]
 
