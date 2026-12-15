@@ -1,5 +1,6 @@
 import platform
 import hashlib
+import time
 
 if platform.system() == "Windows":
     print("Windows upptäckt, programmet fortsätter")
@@ -17,3 +18,14 @@ print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 
 with open ("EICAR.txt", "w") as eicar:
     eicar.write("X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*")
+    eicar.close()
+
+time.sleep(3)
+
+try:
+    with open("EICAR.txt", "r") as eicar:
+        fil_inehåll = eicar.read()
+        if fil_inehåll == eicar_str:
+            print("[!!!] Filen kunde läsas, AV agerade långsamt eller inte alls")
+except:
+    print("[OK] Filen kunde inte läsas")
