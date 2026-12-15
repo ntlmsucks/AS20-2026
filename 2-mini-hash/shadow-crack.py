@@ -5,7 +5,7 @@ import subprocess
 
 if len(sys.argv) != 3:
     print("usage: ./shadow-crack.py shadowfile.txt wordlist.txt")
-    sys.exit()
+    sys.exit(1)
 
 file_path = sys.argv[1]
 wordlist = sys.argv[2]
