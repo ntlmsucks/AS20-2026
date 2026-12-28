@@ -1,17 +1,17 @@
-### Ganska osäker hash generator
+# Password hashing exercise
 
-Password policy: 9 siffror från 0-9
+A classroom exercise on password hashing and the limits of weak password policies. The sample policy uses nine digits, each from 0–9.
 
-![dump](dump.png)
+The folder includes Python and shell scripts, sample hash files, and screenshots from the exercise. These are course materials, not a password-storage implementation for real applications.
 
-### Bonusövning 2
-Jag skapade två script för den bonusövningen `shadow-crack.py` och `unshadow-crack.sh`. 
+![Hash generation example](dump.png)
 
-`shadow-crack.py` tar en fil i shadow format och outputtar en fil i formatet `användarnamn:hash` (som exempelfilen yescrypt\_examples.hash), och sen knäcker den med john. `unshadow-crack.sh` använder `unshadow` vilket kräver root behörigheter men simplifierar hela processen en hel del. Jag skapade `shadow-crack.py` först innan jag märkte att man skulle anända `unshadow` så jag slängde in båda scripten i repon.
+## Exercise results
 
-![shadow-crack-example](shadow-crack-example.jpg)
+The bonus exercise covered Linux password-file formats.
 
-## 🔓 Säkerhetsuppdatering från @andershaslum
-10 av 10 lösenord knäckta! Enbart siffror i MD5 var ungefär lika säkert som att gömma extranyckeln under dörrmattan. Jättekul uppgift!
+![Bonus exercise output](shadow-crack-example.jpg)
 
-![Pwned](pwned.png)
+@andershaslum reported that all 10 sample passwords were recovered. The takeaway: numeric-only passwords and MD5 are a poor combination for password security.
+
+![Reported results](pwned.png)
