@@ -1,8 +1,16 @@
-# Password hashing exercise
+# MD5 exercise
 
-A classroom exercise on password hashing and the limits of weak password policies. The sample policy uses nine digits, each from 0–9.
+For this exercise I used ten random passwords, each nine digits long (0–9). I shared the MD5 hashes with my partner in `my_passwords.txt`.
 
-Run `python3 safe-hash.py` from this folder to print ten random MD5 hashes. Each run gives a new set. The original set for the pair exercise is in `my_passwords.txt`.
+## Generate a sample
+
+From this folder, run:
+
+```bash
+python3 safe-hash.py
+```
+
+The script prints one MD5 hash per line. Each run generates new passwords and leaves `my_passwords.txt` unchanged.
 
 ![Hash generation example](dump.png)
 
