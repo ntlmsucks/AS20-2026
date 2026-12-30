@@ -4,7 +4,13 @@ CYAN='\033[0;36m'
 XX='\033[0m'
 
 echo -e "${CYAN}[+] ===== System information ===== [+]${XX}"
-uname -a
+# Från LinPEAS, 1_Operative_system.sh rad 38–39 (länk i README)
+cat /proc/version 2>/dev/null || uname -a
+if command -v lsb_release >/dev/null 2>&1; then
+    lsb_release -a
+elif [ -r /etc/os-release ]; then
+    grep '^PRETTY_NAME=' /etc/os-release
+fi
 echo ""
 
 echo -e "${CYAN}[+] ===== Universiell crontab ===== [+]${XX}"
