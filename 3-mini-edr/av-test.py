@@ -16,17 +16,24 @@ sha256_hash = hashlib.sha256(eicar_str.encode("utf-8")).hexdigest()
 print(f"[*] EICAR SHA-256 : {sha256_hash}")
 print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 
-with open ("EICAR.txt", "w") as eicar:
-    eicar.write("X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*")
-    eicar.close()
-    print("[+] EICAR.txt skapad i nuvarande mapp\n")
+try:
+    with open("EICAR.txt", "xb") as eicar:
+        eicar.write(eicar_str.encode("ascii"))
+except FileExistsError:
+    raise SystemExit("EICAR.txt finns redan. Avbryter för att inte skriva över filen.")
+except OSError as error:
+    raise SystemExit(f"Kunde inte skapa testfilen: {error}. Kontrollera Defender-loggen.")
 
+print("[+] EICAR.txt skapad i nuvarande mapp")
 time.sleep(3)
 
 try:
-    with open("EICAR.txt", "r") as eicar:
-        fil_inehåll = eicar.read()
-        if fil_inehåll == eicar_str:
-            print("[!!!] Filen kunde läsas, AV agerade långsamt eller inte alls")
-except:
-    print("[OK] EICAR.txt kunde inte läsas, ditt AV hanterade den")
+    with open("EICAR.txt", "rb") as eicar:
+        if eicar.read() == eicar_str.encode("ascii"):
+            print("Testfilen gick fortfarande att läsa efter 3 sekunder")
+        else:
+            print("Testfilens innehåll har ändrats")
+except FileNotFoundError:
+    print("Testfilen är borta. Kontrollera Defender-loggen för att se varför.")
+except OSError as error:
+    raise SystemExit(f"Kunde inte läsa testfilen: {error}. Kontrollera Defender-loggen.")
